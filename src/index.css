@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --acid: #99FF00;
+  --acid-dim: #7ACC00;
+  --dark: #0D0D0D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0D0D0D;
+  color: #EEEEEE;
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #141414; }
+::-webkit-scrollbar-thumb { background: #99FF00; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #BBFF55; }
+
+/* Acid glow text */
+.glow-text {
+  text-shadow: 0 0 20px rgba(153,255,0,0.5), 0 0 40px rgba(153,255,0,0.2);
+}
+
+/* Grid overlay */
+.grid-overlay {
+  background-image: 
+    linear-gradient(rgba(153,255,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(153,255,0,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Card glass effect */
+.glass-card {
+  background: rgba(20,20,20,0.8);
+  border: 1px solid rgba(153,255,0,0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card:hover {
+  border-color: rgba(153,255,0,0.25);
+}
+
+/* Status pulse */
+@keyframes pulse-acid {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(153,255,0,0.6); }
+  50% { opacity: 0.6; box-shadow: 0 0 16px rgba(153,255,0,0.2); }
+}
+
+.pulse-dot {
+  animation: pulse-acid 2s ease-in-out infinite;
+}
+
+/* Scan line effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hex pattern */
+.hex-bg {
+  background-color: #0D0D0D;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='rgba(153,255,0,0.04)' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50' fill='none' stroke='rgba(153,255,0,0.04)' stroke-width='1'/%3E%3Cpath d='M28 34L56 50' fill='none' stroke='rgba(153,255,0,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Transition defaults */
+.transition-all { transition: all 0.2s ease; }
+
+/* Input styles */
+input, select, textarea {
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(153,255,0,0.15) !important;
+  color: #EEEEEE !important;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(153,255,0,0.4) !important;
+  box-shadow: 0 0 0 3px rgba(153,255,0,0.08) !important;
+}
+
+input::placeholder { color: #555; }
+
+select option {
+  background: #1A1A1A;
+  color: #EEEEEE;
+}
